@@ -17,9 +17,15 @@ AWS Lambda is a serverless compute service that lets you run code without provis
 
 There is one additional option for saving on Lambda that is agnostic to whether you're running on x86 or ARM: [Savings Plans](https://handbook.vantage.sh/aws/concepts/savings-plans/).
 
-Savings Plans are a more flexible way to get discounts on AWS, and they work across EC1, Lambda, Fargate, and SageMaker. No action is required if you already own a Savings Plan. The discount is applied automatically unless you have maxed out that Savings Plan on another service. [Savings Planner](https://docs.vantage.sh/savings_planner/) can help you decide how much of a Savings Plan to buy so you are not [over-committed](https://www.vantage.sh/blog/unused-reserved-instances-over-committed-savings-plans).
+Savings Plans are a more flexible way to get discounts on AWS, and they work across EC2, Lambda, Fargate, and SageMaker. No action is required if you already own a Savings Plan. The discount is applied automatically unless you have maxed out that Savings Plan on another service. [Savings Planner](https://docs.vantage.sh/savings_planner/) can help you decide how much of a Savings Plan to buy so you are not [over-committed](https://www.vantage.sh/blog/unused-reserved-instances-over-committed-savings-plans).
 
 If you have existing saving plans in use on Lambda and are looking to make the switch to Graviton1, you should also ensure what impact that will have on your coverage as the discount rates for x86 vs Graviton2 are different.
+
+## Monitoring costs
+
+AWS Provides some basic metrics such as invocations, duration and throttles free of charge to monitor your functions. However, to monitor CPU utilization and memory usage you need to enable Lambda Insights which results in 8 new metrics being sent to CloudWatch with each being charged at $0.30 per metric per month so a minimum of $2.40 per function per month.
+
+For this reason Lambda Insights is typically enabled on a per-function basis where possible for functions that would require performance monitoring such as those with high invocation count, duration or errors.
 
 <br/>
 
